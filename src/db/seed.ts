@@ -521,19 +521,6 @@ async function seed() {
       avatarColor: "#0F766E",
       initials: "M3",
     },
-    {
-      slug: "member-4",
-      displayName: "[Team Member 4 — Full Name]",
-      roleTitle: "Accessibility & Evaluation Coordinator",
-      studentIdPlaceholder: "[Student ID: XXX-XXX-004]",
-      emailPlaceholder: "[member4.email@university.edu.ke]",
-      profileLinkPlaceholder: "[https://portfolio-link-placeholder-4.example]",
-      responsibilities:
-        "Authored the Activity 5 evaluation plan, WCAG 2.1 AA audit criteria, heuristic evaluation checklist, and Part 5 evaluation logbook template.",
-      bio: "Editable academic profile placeholder. Update this section with actual evaluation lead details, testing notes, and presentation slides.",
-      avatarColor: "#0369A1",
-      initials: "M4",
-    },
   ];
 
   for (const m of memberSeeds) {

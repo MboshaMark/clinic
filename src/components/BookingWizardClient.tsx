@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -102,6 +102,8 @@ export function BookingWizardClient({
   const { showToast } = useToast();
 
   const [step, setStep] = useState<number>(1);
+  const previousStep = useRef(step);
+  const wizardRef = useRef<HTMLDivElement>(null);
   const [selectedServiceId, setSelectedServiceId] = useState<number | null>(null);
   const [selectedDoctorId, setSelectedDoctorId] = useState<number | null>(null);
   const [selectedDate, setSelectedDate] = useState<string>(() =>
@@ -122,6 +124,12 @@ export function BookingWizardClient({
   const [submitError, setSubmitError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [confirmation, setConfirmation] = useState<ConfirmationRecord | null>(null);
+
+  useEffect(() => {
+    if (previousStep.current === step) return;
+    previousStep.current = step;
+    wizardRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  }, [step]);
 
   // Pre-select query params (?service=slug & ?doctorId=num)
   useEffect(() => {
@@ -314,7 +322,7 @@ export function BookingWizardClient({
   };
 
   return (
-    <div className="space-y-6">
+    <div ref={wizardRef} className="space-y-6 scroll-mt-28">
       {/* Stepper Progress Bar (Visibility of System Status) */}
       <div className="no-print bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs">
         <div className="flex items-center justify-between gap-2 mb-3">
