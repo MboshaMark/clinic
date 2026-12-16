@@ -119,9 +119,7 @@ export function EvaluationLogClient({
         <div className="flex items-start gap-3 text-sm text-sky-950">
           <AlertCircle className="h-5 w-5 text-sky-700 shrink-0 mt-0.5" />
           <p>
-            <strong>No Fabricated Results:</strong> This logbook intentionally
-            begins empty so your group can record authentic evaluation findings
-            after testing. All entries persist safely in PostgreSQL.
+            <strong>No Fabricated Results</strong> 
           </p>
         </div>
         <div className="no-print flex items-center gap-2 shrink-0">

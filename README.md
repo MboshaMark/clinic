@@ -4,6 +4,20 @@ An academic Human-Computer Interaction (HCI) project featuring an appointment-bo
 
 > **Prototype Notice:** This is an academic demonstration, not a live healthcare service. All records and accounts are fictional. Do not enter real patient details or medical records. For medical emergencies, contact local emergency services or visit the nearest hospital.
 
+- **Live Deployment:** https://clinic-lyart-eight.vercel.app/
+- **GitHub Repository:** https://github.com/MboshaMark/clinic
+- **Deliverable Files:**
+  - [Project Report (.docx)](public/docs/CarePoint-HCI-Project-Report.docx)
+  - [Final Presentation (.pptx)](public/docs/CarePoint-HCI-Final-Presentation.pptx)
+
+## Project Team
+
+| Member | Registration No. | Role | Email |
+| :--- | :--- | :--- | :--- |
+| **Mark Mbosha** | `SCT221-0252/2023` | HCI Research Lead & UX Analyst | `markmbosha@gmail.com` |
+| **Fuad Mohamed** | `SCT2210-0226/2023` | Interaction Designer & Information Architect | `fuadmohamed6554@gmail.com` |
+| **Jonathan Njuki** | `SCT221-0376/2023` | Full-Stack Prototype Developer | `njuki.jonathan.254@gmail.com` |
+
 ## Features
 
 - **Public Portal:** Clinic overview, available medical services, and contact information.
@@ -50,6 +64,10 @@ An academic Human-Computer Interaction (HCI) project featuring an appointment-bo
    npm run db:seed
    ```
 
+   Re-run `npm run db:seed` to restore missing demo appointments and doctor links; existing appointments are preserved.
+
+   Run `npm run db:seed:accounts` to create or repair only the four advertised demo accounts without inserting the rest of the demo dataset.
+
 4. **Start the development server:**
 
    ```bash
@@ -81,7 +99,8 @@ The seed script creates test accounts for each user role. All demo accounts shar
 | `npm run lint` | Runs ESLint to check for code quality issues. |
 | `npm run typecheck` | Runs the TypeScript compiler without emitting files. |
 | `npm run db:push` | Applies the Drizzle schema to the configured PostgreSQL database. |
-| `npm run db:seed` | Inserts fictional demo users, services, doctors, appointments, and HCI placeholders. |
+| `npm run db:seed` | Inserts fictional demo users, services, doctors, appointments, and real HCI team members. |
+| `npm run db:seed:accounts` | Creates or repairs only the four advertised demo accounts. |
 
 ## Project Layout
 

@@ -360,6 +360,30 @@ export default function HciPart3Page() {
           <ArrowRight className="h-4 w-4" />
         </Link>
       </section>
+
+      {/* GUIDING QUESTIONS EVALUATION (Course Guide Slide 10) */}
+      <section className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 space-y-4">
+        <h2 className="font-heading text-xl font-bold text-slate-900">
+          Course Guide Evaluation: 8 Guiding Questions Check
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          {[
+            { q: "Meets main user goal?", a: "Yes — books, confirms, and manages outpatient slots in 7 clear steps." },
+            { q: "Simple & understandable?", a: "Yes — one focused decision per screen with plain healthcare terms." },
+            { q: "Provides clear feedback?", a: "Yes — step progress bar, loading spinners, toast alerts, and reference slip." },
+            { q: "Prevents & recovers from errors?", a: "Yes — disabled booked slots, inline field checks, and HTTP 409 slot recovery." },
+            { q: "Supports users with disabilities?", a: "Yes — WCAG 2.1 AA contrast, skip link, keyboard focus rings, ARIA labels." },
+            { q: "Works on low-cost devices / poor data?", a: "Yes — lightweight responsive pages with minimal client payload." },
+            { q: "Avoids manipulation or exclusion?", a: "Yes — transparent KES fees upfront, no dark patterns, guest booking allowed." },
+            { q: "Appropriate for local context?", a: "Yes — Nairobi clinic setting, Kenyan Shillings (KES), East Africa Time (EAT)." },
+          ].map((item) => (
+            <div key={item.q} className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-1">
+              <p className="font-heading font-bold text-slate-900">{item.q}</p>
+              <p className="text-slate-600 leading-relaxed">{item.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

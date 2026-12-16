@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import NextImage from "next/image";
 import { Mail, ExternalLink, Edit3, ArrowRight, X, Save } from "lucide-react";
 import { useToast } from "./ToastProvider";
+import { GitHubIcon } from "./GitHubIcon";
 
 export type TeamMember = {
   id: number;
@@ -17,6 +19,7 @@ export type TeamMember = {
   bio: string;
   avatarColor: string;
   initials: string;
+  avatarImage?: string;
 };
 
 export function TeamMembersClient({
@@ -47,7 +50,7 @@ export function TeamMembersClient({
           prev.map((m) => (m.slug === editing.slug ? data.member : m))
         );
         setEditing(null);
-        showToast("Team member placeholder updated.", "success");
+        showToast("Team member profile updated.", "success");
       }
     } finally {
       setSaving(false);
@@ -66,11 +69,23 @@ export function TeamMembersClient({
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-4">
                   <div
-                    className="h-14 w-14 rounded-2xl text-white font-heading font-extrabold text-lg flex items-center justify-center shrink-0 shadow-sm"
+                    className="h-14 w-14 rounded-2xl border-2 border-slate-200 overflow-hidden shrink-0 shadow-sm"
                     style={{ backgroundColor: m.avatarColor }}
                     aria-hidden="true"
                   >
-                    {m.initials}
+                    {m.avatarImage ? (
+                      <NextImage
+                        src={m.avatarImage}
+                        alt={m.displayName}
+                        width={56}
+                        height={56}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <span className="h-full w-full text-white font-heading font-extrabold text-lg flex items-center justify-center">
+                        {m.initials}
+                      </span>
+                    )}
                   </div>
                   <div className="min-w-0">
                     <h3 className="font-heading font-bold text-slate-900 text-base break-words">
@@ -101,11 +116,28 @@ export function TeamMembersClient({
               <div className="space-y-1.5 text-xs text-slate-600 bg-slate-50 rounded-xl p-3 border border-slate-100">
                 <p className="flex items-center gap-2 break-all">
                   <Mail className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                  <span>{m.emailPlaceholder}</span>
+                  <a
+                    href={`mailto:${m.emailPlaceholder}`}
+                    className="text-sky-700 hover:underline font-medium"
+                  >
+                    {m.emailPlaceholder}
+                  </a>
                 </p>
                 <p className="flex items-center gap-2 break-all">
-                  <ExternalLink className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                  <span>{m.profileLinkPlaceholder}</span>
+                  <GitHubIcon className="h-3.5 w-3.5 text-slate-600 shrink-0" />
+                  {m.profileLinkPlaceholder.startsWith("http") ? (
+                    <a
+                      href={m.profileLinkPlaceholder}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-teal-700 hover:underline font-medium"
+                    >
+                      <span>{m.profileLinkPlaceholder}</span>
+                      <ExternalLink className="h-3 w-3 shrink-0" />
+                    </a>
+                  ) : (
+                    <span>{m.profileLinkPlaceholder}</span>
+                  )}
                 </p>
               </div>
             </div>
@@ -135,7 +167,7 @@ export function TeamMembersClient({
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-teal-700">
-                  Edit Placeholder Profile
+                  Edit Team Profile
                 </p>
                 <h2 className="font-heading text-xl font-bold text-slate-900">
                   Update Team Member Details
@@ -230,7 +262,7 @@ export function TeamMembersClient({
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Portfolio / Profile Link
+                GitHub / Portfolio Link
               </label>
               <input
                 type="text"

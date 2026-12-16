@@ -5,16 +5,17 @@ import { asc } from "drizzle-orm";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HciSubnav } from "@/components/HciSubnav";
 import { TeamMembersClient } from "@/components/TeamMembersClient";
-import { Target, AlertCircle, ArrowRight, HeartPulse } from "lucide-react";
-import { HCI_DELIVERABLES } from "@/lib/constants";
+import { Target, AlertCircle, ArrowRight, HeartPulse, ExternalLink, FileText, Presentation } from "lucide-react";
+import { HCI_DELIVERABLES, PROJECT_META, resolveHciTeamMember } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
 export default async function HciPart1Page() {
-  const members = await db
+  const rawMembers = await db
     .select()
     .from(hciTeamMembers)
     .orderBy(asc(hciTeamMembers.id));
+  const members = rawMembers.map(resolveHciTeamMember);
 
   const objectives = [
     "Replace handwritten appointment books, busy phone lines, and physical waiting queues with an intuitive online scheduling platform.",
@@ -53,10 +54,10 @@ export default async function HciPart1Page() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm bg-slate-50 border border-slate-200 rounded-2xl p-5">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-              Project Title
+              Group &amp; Project Title
             </p>
             <p className="font-bold text-slate-900 mt-0.5">
-              Clinic Appointment Booking System
+              {PROJECT_META.groupName} · Clinic Appointment Booking System
             </p>
           </div>
           <div>
@@ -77,12 +78,40 @@ export default async function HciPart1Page() {
           </div>
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-              Time Zone &amp; Course
+              Time Zone &amp; Term
             </p>
             <p className="font-bold text-slate-900 mt-0.5">
-              East Africa Time (EAT)
+              East Africa Time (EAT) · {PROJECT_META.term}
             </p>
           </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href={PROJECT_META.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 text-xs font-semibold transition-colors"
+          >
+            <ExternalLink className="h-3.5 w-3.5" />
+            GitHub Repository
+          </a>
+          <a
+            href={PROJECT_META.reportDocxUrl}
+            download={PROJECT_META.reportDownloadName}
+            className="inline-flex items-center gap-2 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-900 px-4 py-2 text-xs font-semibold transition-colors"
+          >
+            <FileText className="h-3.5 w-3.5" />
+            Download Report (.docx)
+          </a>
+          <a
+            href={PROJECT_META.presentationPptxUrl}
+            download={PROJECT_META.presentationDownloadName}
+            className="inline-flex items-center gap-2 rounded-xl border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-900 px-4 py-2 text-xs font-semibold transition-colors"
+          >
+            <Presentation className="h-3.5 w-3.5" />
+            Download Presentation (.pptx)
+          </a>
         </div>
 
         {/* Problem Overview & Objectives */}
@@ -122,7 +151,7 @@ export default async function HciPart1Page() {
         </div>
       </section>
 
-      {/* Team Members (Editable Placeholders) */}
+      {/* Team Members */}
       <section className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
@@ -130,9 +159,16 @@ export default async function HciPart1Page() {
               Group Members &amp; Developer Profiles
             </h2>
             <p className="text-sm text-slate-600 mt-1">
-              
+              Meet the CarePoint HCI Group developers, their course roles,
+              registration numbers, email contacts, and individual profile pages.
             </p>
           </div>
+          <Link
+            href="/team"
+            className="text-sm font-semibold text-sky-700 hover:underline whitespace-nowrap"
+          >
+            Open Dedicated Team Page →
+          </Link>
         </div>
         <TeamMembersClient initialMembers={members} />
       </section>

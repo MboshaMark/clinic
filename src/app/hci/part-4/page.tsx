@@ -90,6 +90,15 @@ const CHECKLIST = [
   { label: "Human support escalation", detail: "Clinic demo phone number (+254 700 000 120) and Contact page on booking & footer." },
 ];
 
+const DESIGN_PRINCIPLES = [
+  { principle: "Visibility of system status", application: "Progress stepper, loading spinners, live availability counts, and appointment status badges." },
+  { principle: "Match with the real world", application: "Plain healthcare terms, Kenyan Shillings (KES), and East Africa Time (EAT, UTC+3)." },
+  { principle: "User control and freedom", application: "Back and Next controls, editable review step, rescheduling modal, and cancel confirmation." },
+  { principle: "Error prevention", application: "Disabled and struck-through booked slots, step guards, and destructive action confirmations." },
+  { principle: "Recognition over recall", application: "Visual service/doctor selection cards and persistent summary review card." },
+  { principle: "Help and support", application: "Reception phone escalation (+254 700 000 120), clinic hours, and dedicated Contact page." },
+];
+
 const SUCCESS_CRITERIA = [
   { metric: "Task Completion Rate", target: "≥ 90% unassisted completion across Tasks 1–4", method: "Usability Testing" },
   { metric: "Time Taken to Book (Task 1)", target: "≤ 3 minutes for first-time patient users", method: "Usability Testing" },
@@ -247,6 +256,20 @@ export default function HciPart4Page() {
             ))}
           </div>
         </div>
+        {/* Design Principles Applied (Report §5.3) */}
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
+          <h3 className="font-heading font-bold text-lg text-slate-900">
+            Design Principles Applied &amp; Prototype Self-Evaluation
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+            {DESIGN_PRINCIPLES.map((dp) => (
+              <div key={dp.principle} className="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1">
+                <p className="font-heading font-bold text-slate-900">{dp.principle}</p>
+                <p className="text-xs text-slate-600 leading-relaxed">{dp.application}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* ACTIVITY 5 — EVALUATION PLAN (PROPOSED ONLY!) */}
@@ -277,6 +300,31 @@ export default function HciPart4Page() {
             </Link>
             .
           </p>
+        </div>
+
+        {/* What We Want to Learn */}
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-3">
+          <h3 className="font-heading font-bold text-lg text-slate-900">
+            What We Want to Learn from Evaluation
+          </h3>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm text-slate-700">
+            <li className="flex items-start gap-2">
+              <CheckCircle2 className="h-4 w-4 text-teal-600 shrink-0 mt-0.5" />
+              <span>Can first-time patients complete the 7-step booking flow unassisted in under 3 minutes?</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle2 className="h-4 w-4 text-teal-600 shrink-0 mt-0.5" />
+              <span>Do patients understand disabled/held EAT slots and recover smoothly from form or slot errors?</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle2 className="h-4 w-4 text-teal-600 shrink-0 mt-0.5" />
+              <span>Can receptionists and doctors locate, filter, and update appointments without confusion?</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle2 className="h-4 w-4 text-teal-600 shrink-0 mt-0.5" />
+              <span>Are keyboard focus order, colour contrast, and 200% mobile zoom accessible across all pages?</span>
+            </li>
+          </ul>
         </div>
 
         {/* 3 Methods */}

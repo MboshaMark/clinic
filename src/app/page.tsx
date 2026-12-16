@@ -18,9 +18,12 @@ import {
   FileText,
   Sparkles,
   MessageSquareQuote,
+  Presentation,
+  Download,
+  Users,
 } from "lucide-react";
 import { ServiceIcon } from "@/components/ServiceIcon";
-import { CLINIC_INFO, formatKes, HCI_DELIVERABLES } from "@/lib/constants";
+import { CLINIC_INFO, formatKes, HCI_DELIVERABLES, PROJECT_META } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
@@ -52,7 +55,7 @@ export default async function HomePage() {
     {
       num: "03",
       title: "Pick an available date & time",
-      desc: "View real-time Eat Africa Time (EAT) slots. Already booked slots are blocked automatically.",
+      desc: "View real-time East Africa Time (EAT) slots. Already booked slots are blocked automatically.",
       icon: Calendar,
     },
     {
@@ -456,6 +459,33 @@ export default async function HomePage() {
                 lifecycle — from problem discovery and design alternatives to
                 evaluation planning and our editable results logbook.
               </p>
+              <div className="flex flex-wrap gap-3 mt-5">
+                <a
+                  href={PROJECT_META.presentationPptxUrl}
+                  download={PROJECT_META.presentationDownloadName}
+                  className="inline-flex items-center gap-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 px-4 py-2.5 text-sm font-bold transition-colors"
+                >
+                  <Presentation className="h-4 w-4" />
+                  <span>CarePoint_HCI_Presentation (.pptx)</span>
+                  <Download className="h-4 w-4" />
+                </a>
+                <a
+                  href={PROJECT_META.reportDocxUrl}
+                  download={PROJECT_META.reportDownloadName}
+                  className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white px-4 py-2.5 text-sm font-semibold transition-colors"
+                >
+                  <FileText className="h-4 w-4 text-sky-300" />
+                  <span>CarePoint_HCI_Report (.docx)</span>
+                  <Download className="h-4 w-4" />
+                </a>
+                <Link
+                  href="/team"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white px-4 py-2.5 text-sm font-semibold transition-colors"
+                >
+                  <Users className="h-4 w-4 text-teal-300" />
+                  <span>Project Team</span>
+                </Link>
+              </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {HCI_DELIVERABLES.map((item) => (

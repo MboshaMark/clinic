@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { HeartPulse, MapPin, Phone, Mail, Clock, ShieldAlert } from "lucide-react";
-import { CLINIC_INFO, HCI_DELIVERABLES } from "@/lib/constants";
+import { HeartPulse, MapPin, Phone, Mail, Clock, ShieldAlert, ExternalLink, Presentation, FileText } from "lucide-react";
+import { CLINIC_INFO, HCI_DELIVERABLES, PROJECT_META } from "@/lib/constants";
+import { GitHubIcon } from "@/components/GitHubIcon";
 
 export function Footer() {
   return (
@@ -57,6 +58,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/team" className="hover:text-white transition-colors">
+                  Project Team &amp; Developers
+                </Link>
+              </li>
+              <li>
                 <Link href="/login" className="hover:text-white transition-colors">
                   Patient &amp; Staff Login
                 </Link>
@@ -65,6 +71,18 @@ export function Footer() {
                 <Link href="/contact" className="hover:text-white transition-colors">
                   Contact Us
                 </Link>
+              </li>
+              <li>
+                <a
+                  href={PROJECT_META.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors inline-flex items-center gap-1.5 text-teal-300"
+                >
+                  <GitHubIcon className="h-3.5 w-3.5" />
+                  <span>GitHub Repository</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
               </li>
             </ul>
           </div>
@@ -88,6 +106,26 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li className="pt-2 border-t border-slate-800">
+                <a
+                  href={PROJECT_META.presentationPptxUrl}
+                  download={PROJECT_META.presentationDownloadName}
+                  className="hover:text-white transition-colors inline-flex items-center gap-2 text-amber-300"
+                >
+                  <Presentation className="h-3.5 w-3.5 shrink-0" />
+                  <span>CarePoint_HCI_Presentation (.pptx)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={PROJECT_META.reportDocxUrl}
+                  download={PROJECT_META.reportDownloadName}
+                  className="hover:text-white transition-colors inline-flex items-center gap-2 text-emerald-300"
+                >
+                  <FileText className="h-3.5 w-3.5 shrink-0" />
+                  <span>CarePoint_HCI_Report (.docx)</span>
+                </a>
+              </li>
             </ul>
           </div>
 

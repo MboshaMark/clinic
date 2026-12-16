@@ -227,6 +227,47 @@ export default function HciPart2Page() {
           </div>
         </div>
 
+        {/* User Research Framework (Interviews & Observation) */}
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-heading text-xl font-bold text-slate-900">
+              Contextual Research: Interviews &amp; Observation Framework
+            </h3>
+            <span className="rounded-full bg-amber-100 border border-amber-200 px-3 py-0.5 text-xs font-semibold text-amber-900">
+              Field Notes Pending in Report §2.2
+            </span>
+          </div>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            In line with Section 2.2 of our project report, the team planned
+            semi-structured interviews and clinic workflow observations to
+            understand scheduling bottlenecks. Per academic integrity standards,
+            specific participant counts and field findings remain marked for
+            completion once formal clinic sessions are logged.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+              <p className="font-heading font-bold text-slate-900">
+                1. Stakeholder Interviews
+              </p>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Targeted at adult outpatients, parents booking paediatric visits,
+                and front-desk receptionists to uncover phone queue delays,
+                booking uncertainty, and preferred confirmation channels.
+              </p>
+            </div>
+            <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+              <p className="font-heading font-bold text-slate-900">
+                2. Direct Observation
+              </p>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Focused on peak-hour walk-in registration, paper register
+                lookups, double-booking conflicts, and how receptionists balance
+                in-person queues with incoming phone calls.
+              </p>
+            </div>
+          </div>
+        </div>
+
         {/* User Personas */}
         <div className="space-y-4">
           <h3 className="font-heading text-xl font-bold text-slate-900 flex items-center gap-2">
@@ -455,6 +496,31 @@ export default function HciPart2Page() {
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+        {/* Design Success & Failure Criteria */}
+        <div className="rounded-2xl bg-sky-50 border border-sky-200 p-6 space-y-3">
+          <h3 className="font-heading font-bold text-lg text-sky-950">
+            Criteria for Judging Design Success or Failure
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-sky-900">
+            <div className="bg-white rounded-xl border border-sky-200 p-4 space-y-1">
+              <p className="font-bold text-slate-900">Key Success Criteria (Most Promising)</p>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                At least 90% unassisted task completion, first-time booking
+                under 3 minutes, zero double bookings enforced at database level,
+                ease-of-use rating ≥ 4.0/5, and full WCAG 2.1 AA keyboard and
+                contrast compliance.
+              </p>
+            </div>
+            <div className="bg-white rounded-xl border border-sky-200 p-4 space-y-1">
+              <p className="font-bold text-slate-900">Failure Indicators</p>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Users abandoning booking due to login walls or unclear fees,
+                overlapping time slots confirmed for the same doctor, unreadable
+                mobile schedules, or Severity-4 usability blockers.
+              </p>
+            </div>
           </div>
         </div>
       </section>

@@ -10,11 +10,13 @@ import {
 } from "./schema";
 import { eq } from "drizzle-orm";
 import bcrypt from "bcryptjs";
-import { addDaysEat, getTodayEat } from "../lib/constants";
+import { addDaysEat, DEMO_ACCOUNTS, getTodayEat } from "../lib/constants";
 
 async function seed() {
+  const demoAccountsOnly = process.argv.includes("--accounts-only");
   console.log("Seeding CarePoint Outpatient Clinic database...");
   const demoPasswordHash = await bcrypt.hash("DemoUser123!", 10);
+  const demoAccountEmails = new Set(DEMO_ACCOUNTS.map((account) => account.email));
 
   // 1. Seed Users (4 demo roles + extra fictional demo patients)
   const userSeeds = [
@@ -70,7 +72,10 @@ async function seed() {
   ];
 
   for (const u of userSeeds) {
-    await db
+    const isDemoAccount = demoAccountEmails.has(u.email);
+    if (demoAccountsOnly && !isDemoAccount) continue;
+
+    const userInsert = db
       .insert(users)
       .values({
         email: u.email,
@@ -80,8 +85,28 @@ async function seed() {
         dateOfBirth: u.dateOfBirth,
         role: u.role,
         isActive: true,
-      })
-      .onConflictDoNothing({ target: users.email });
+      });
+
+    if (isDemoAccount) {
+      await userInsert.onConflictDoUpdate({
+        target: users.email,
+        set: {
+          passwordHash: demoPasswordHash,
+          fullName: u.fullName,
+          phone: u.phone,
+          dateOfBirth: u.dateOfBirth,
+          role: u.role,
+          isActive: true,
+        },
+      });
+    } else {
+      await userInsert.onConflictDoNothing({ target: users.email });
+    }
+  }
+
+  if (demoAccountsOnly) {
+    console.log("Demo accounts seeded successfully!");
+    process.exit(0);
   }
 
   const allUsers = await db.select().from(users);
@@ -172,74 +197,93 @@ async function seed() {
   const serviceBySlug = new Map(allServices.map((s) => [s.slug, s]));
 
   // 3. Seed Doctors (4 clinicians matching generated portraits)
-  const existingDocs = await db.select().from(doctors);
-  if (existingDocs.length === 0) {
-    await db.insert(doctors).values([
-      {
-        userId: byEmail.get("doctor.demo@carepoint.example")?.id ?? null,
-        fullName: "Dr. Wanjiku Mwangi",
-        specialty: "General Outpatient & Primary Care",
-        qualifications: "MBChB (UoN), Dip. Primary Care",
-        bio: "Over 11 years supporting Nairobi families with approachable, clear outpatient consultations and preventive health guidance.",
-        avatarUrl: "/images/doctor-wanjiku.webp",
-        availableDays: "[1,2,3,4,5,6]",
-        startTime: "08:30",
-        endTime: "16:30",
-        slotDurationMinutes: 30,
-        isAvailable: true,
-      },
-      {
-        userId: null,
-        fullName: "Dr. James Kamau",
-        specialty: "Family Medicine & Preventive Check-ups",
-        qualifications: "MBChB, MMed (Family Medicine)",
-        bio: "Dedicated to long-term household wellness, structured routine medical check-ups, and calm patient-centred communication.",
-        avatarUrl: "/images/doctor-kamau.webp",
-        availableDays: "[1,2,3,4,5]",
-        startTime: "08:30",
-        endTime: "17:00",
-        slotDurationMinutes: 30,
-        isAvailable: true,
-      },
-      {
-        userId: null,
-        fullName: "Dr. Esther Otieno",
-        specialty: "Paediatric Outpatient Care",
-        qualifications: "MBChB, MMed (Paediatrics)",
-        bio: "Creates a warm, reassuring experience for parents and children during routine developmental checks and minor illness visits.",
-        avatarUrl: "/images/doctor-otieno.webp",
-        availableDays: "[1,2,3,4,5,6]",
-        startTime: "09:00",
-        endTime: "17:00",
-        slotDurationMinutes: 30,
-        isAvailable: true,
-      },
-      {
-        userId: null,
-        fullName: "Dr. Daniel Njoroge",
-        specialty: "Diagnostics & Follow-up Care",
-        qualifications: "MBChB, Cert. Clinical Diagnostics",
-        bio: "Coordinates basic laboratory screenings, minor illness consultations, and timely follow-up reviews with minimal wait times.",
-        avatarUrl: "/images/doctor-daniel.webp",
-        availableDays: "[1,2,3,4,5]",
-        startTime: "08:30",
-        endTime: "16:30",
-        slotDurationMinutes: 30,
-        isAvailable: true,
-      },
-    ]);
+  const demoDoctorUserId =
+    byEmail.get("doctor.demo@carepoint.example")?.id ?? null;
+
+  const doctorSeeds = [
+    {
+      userId: demoDoctorUserId,
+      fullName: "Dr. Wanjiku Mwangi",
+      specialty: "General Outpatient & Primary Care",
+      qualifications: "MBChB (UoN), Dip. Primary Care",
+      bio: "Over 11 years supporting Nairobi families with approachable, clear outpatient consultations and preventive health guidance.",
+      avatarUrl: "/images/doctor-wanjiku.webp",
+      availableDays: "[1,2,3,4,5,6]",
+      startTime: "08:30",
+      endTime: "16:30",
+      slotDurationMinutes: 30,
+      isAvailable: true,
+    },
+    {
+      userId: null,
+      fullName: "Dr. James Kamau",
+      specialty: "Family Medicine & Preventive Check-ups",
+      qualifications: "MBChB, MMed (Family Medicine)",
+      bio: "Dedicated to long-term household wellness, structured routine medical check-ups, and calm patient-centred communication.",
+      avatarUrl: "/images/doctor-kamau.webp",
+      availableDays: "[1,2,3,4,5]",
+      startTime: "08:30",
+      endTime: "17:00",
+      slotDurationMinutes: 30,
+      isAvailable: true,
+    },
+    {
+      userId: null,
+      fullName: "Dr. Esther Otieno",
+      specialty: "Paediatric Outpatient Care",
+      qualifications: "MBChB, MMed (Paediatrics)",
+      bio: "Creates a warm, reassuring experience for parents and children during routine developmental checks and minor illness visits.",
+      avatarUrl: "/images/doctor-otieno.webp",
+      availableDays: "[1,2,3,4,5,6]",
+      startTime: "09:00",
+      endTime: "17:00",
+      slotDurationMinutes: 30,
+      isAvailable: true,
+    },
+    {
+      userId: null,
+      fullName: "Dr. Daniel Njoroge",
+      specialty: "Diagnostics & Follow-up Care",
+      qualifications: "MBChB, Cert. Clinical Diagnostics",
+      bio: "Coordinates basic laboratory screenings, minor illness consultations, and timely follow-up reviews with minimal wait times.",
+      avatarUrl: "/images/doctor-daniel.webp",
+      availableDays: "[1,2,3,4,5]",
+      startTime: "08:30",
+      endTime: "16:30",
+      slotDurationMinutes: 30,
+      isAvailable: true,
+    },
+  ];
+
+  const existingDoctorNames = new Set(
+    (await db.select({ fullName: doctors.fullName }).from(doctors)).map(
+      (doctor) => doctor.fullName
+    )
+  );
+
+  for (const doctor of doctorSeeds) {
+    if (!existingDoctorNames.has(doctor.fullName)) {
+      await db.insert(doctors).values(doctor);
+      existingDoctorNames.add(doctor.fullName);
+    }
   }
 
   const allDoctors = await db.select().from(doctors);
-  const doc1 = allDoctors[0];
-  const doc2 = allDoctors[1];
-  const doc3 = allDoctors[2];
-  const doc4 = allDoctors[3];
+  const doctorByName = new Map(allDoctors.map((doctor) => [doctor.fullName, doctor]));
+  const doc1 = doctorByName.get("Dr. Wanjiku Mwangi");
+  const doc2 = doctorByName.get("Dr. James Kamau");
+  const doc3 = doctorByName.get("Dr. Esther Otieno");
+  const doc4 = doctorByName.get("Dr. Daniel Njoroge");
+  if (doc1 && demoDoctorUserId && doc1.userId === null) {
+    await db
+      .update(doctors)
+      .set({ userId: demoDoctorUserId })
+      .where(eq(doctors.id, doc1.id));
+  }
 
   // 4. Seed realistic fictional Appointments relative to today (EAT)
   const today = getTodayEat();
-  const existingAppts = await db.select().from(appointments);
-  if (existingAppts.length === 0 && doc1 && doc2 && doc3 && doc4) {
+  if (doc1 && doc2 && doc3 && doc4) {
     const patientDemo = byEmail.get("patient.demo@carepoint.example");
     const david = byEmail.get("david.ochieng@carepoint.example");
     const faith = byEmail.get("faith.njoroge@carepoint.example");
@@ -465,7 +509,7 @@ async function seed() {
       await db
         .insert(appointments)
         .values(appt)
-        .onConflictDoNothing({ target: appointments.referenceNo });
+        .onConflictDoNothing();
     }
   }
 
@@ -480,46 +524,46 @@ async function seed() {
     });
   }
 
-  // 6. Seed HCI Group Member Placeholders (STRICTLY NO invented real names/emails!)
+  // 6. Seed HCI Group Members
   const memberSeeds = [
     {
       slug: "member-1",
-      displayName: "[Team Member 1 — Full Name]",
+      displayName: "Mark Mbosha",
       roleTitle: "HCI Research Lead & UX Analyst",
-      studentIdPlaceholder: "[Student ID: XXX-XXX-001]",
-      emailPlaceholder: "[member1.email@university.edu.ke]",
-      profileLinkPlaceholder: "[https://portfolio-link-placeholder-1.example]",
+      studentIdPlaceholder: "SCT221-0252/2023",
+      emailPlaceholder: "markmbosha@gmail.com",
+      profileLinkPlaceholder: "https://github.com/MboshaMark/clinic",
       responsibilities:
-        "Led Part 2 problem domain discovery, stakeholder identification, user personas, current-state journey mapping, and requirements specification.",
-      bio: "Editable academic profile placeholder. Replace with team member biography, course unit details, and contribution summary before submission.",
+        "Problem discovery, stakeholders, personas, journey map, and system requirements specification.",
+      bio: "Led Part 2 contextual research, user and stakeholder analysis, illustrative personas, current-state journey mapping, and the 15 prioritized requirements.",
       avatarColor: "#0284C7",
-      initials: "M1",
+      initials: "MM",
     },
     {
       slug: "member-2",
-      displayName: "[Team Member 2 — Full Name]",
+      displayName: "Fuad Mohamed",
       roleTitle: "Interaction Designer & Information Architect",
-      studentIdPlaceholder: "[Student ID: XXX-XXX-002]",
-      emailPlaceholder: "[member2.email@university.edu.ke]",
-      profileLinkPlaceholder: "[https://portfolio-link-placeholder-2.example]",
+      studentIdPlaceholder: "SCT2210-0226/2023",
+      emailPlaceholder: "fuadmohamed6554@gmail.com",
+      profileLinkPlaceholder: "https://github.com/MboshaMark/clinic",
       responsibilities:
-        "Designed the three design alternatives in Part 3, low-fidelity wireframe representations, task analysis, and HCI comparison matrix.",
-      bio: "Editable academic profile placeholder. Update this profile with the member's actual name, student registration number, and design notes.",
+        "Design alternatives, low-fidelity wireframes, task analysis, and HCI comparison matrix.",
+      bio: "Designed the three interaction alternatives in Part 3, structured the 7-step booking task flow, and authored the HCI principles comparison matrix.",
       avatarColor: "#0D9488",
-      initials: "M2",
+      initials: "FM",
     },
     {
       slug: "member-3",
-      displayName: "[Team Member 3 — Full Name]",
+      displayName: "Jonathan Njuki",
       roleTitle: "Full-Stack Prototype Developer",
-      studentIdPlaceholder: "[Student ID: XXX-XXX-003]",
-      emailPlaceholder: "[member3.email@university.edu.ke]",
-      profileLinkPlaceholder: "[https://portfolio-link-placeholder-3.example]",
+      studentIdPlaceholder: "SCT221-0376/2023",
+      emailPlaceholder: "njuki.jonathan.254@gmail.com",
+      profileLinkPlaceholder: "https://github.com/MboshaMark/clinic",
       responsibilities:
-        "Implemented the interactive 7-step booking prototype, role-based dashboards, error prevention validation, and PostgreSQL data layer.",
-      bio: "Editable academic profile placeholder. Replace with developer contribution details, technology stack notes, and repository links.",
+        "7-step booking flow, role-based dashboards, validation, and PostgreSQL data layer.",
+      bio: "Implemented the interactive Next.js and TypeScript booking prototype, four role dashboards, double-booking prevention, and Drizzle/PostgreSQL schema.",
       avatarColor: "#0F766E",
-      initials: "M3",
+      initials: "JN",
     },
   ];
 
@@ -527,7 +571,21 @@ async function seed() {
     await db
       .insert(hciTeamMembers)
       .values(m)
-      .onConflictDoNothing({ target: hciTeamMembers.slug });
+      .onConflictDoUpdate({
+        target: hciTeamMembers.slug,
+        set: {
+          displayName: m.displayName,
+          roleTitle: m.roleTitle,
+          studentIdPlaceholder: m.studentIdPlaceholder,
+          emailPlaceholder: m.emailPlaceholder,
+          profileLinkPlaceholder: m.profileLinkPlaceholder,
+          responsibilities: m.responsibilities,
+          bio: m.bio,
+          avatarColor: m.avatarColor,
+          initials: m.initials,
+          updatedAt: new Date(),
+        },
+      });
   }
 
   console.log("Seed completed successfully!");
