@@ -4,6 +4,7 @@ import { desc } from "drizzle-orm";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HciSubnav } from "@/components/HciSubnav";
 import { EvaluationLogClient } from "@/components/EvaluationLogClient";
+import { EvaluationProtocol } from "@/components/EvaluationProtocol";
 
 export const dynamic = "force-dynamic";
 
@@ -31,12 +32,11 @@ export default async function HciPart5Page() {
           Evaluation Documentation
         </h1>
         <p className="text-slate-600 leading-relaxed">
-          Structured database-backed workspace for recording{" "}
-          <strong>actual</strong> usability testing, heuristic evaluation, and
-          accessibility audit findings once testing takes place.
+          Evaluation protocol and database-backed logbook for recording actual usability testing, heuristic evaluation, and accessibility audit findings.
         </p>
       </header>
 
+      <EvaluationProtocol />
       <EvaluationLogClient initialLogs={logs} />
     </div>
   );

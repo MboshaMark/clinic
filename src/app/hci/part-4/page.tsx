@@ -94,7 +94,7 @@ const SUCCESS_CRITERIA = [
   { metric: "Task Completion Rate", target: "≥ 90% unassisted completion across Tasks 1–4", method: "Usability Testing" },
   { metric: "Time Taken to Book (Task 1)", target: "≤ 3 minutes for first-time patient users", method: "Usability Testing" },
   { metric: "Number of Critical Errors", target: "0 double bookings; ≤ 1 recoverable form error per session", method: "Usability Testing" },
-  { metric: "Ease of Navigation (SEQ / Likert)", target: "Mean rating ≥ 4.0 / 5.0", method: "Post-Task Survey" },
+  { metric: "Post-task Ease Rating (1–5 Likert)", target: "Mean rating ≥ 4.0 / 5.0", method: "Post-Task Survey" },
   { metric: "Heuristic Severity Rating", target: "0 Severity-4 (catastrophic) usability violations", method: "Heuristic Evaluation" },
   { metric: "WCAG 2.1 AA Compliance", target: "Pass contrast, focus order, form labels & keyboard access", method: "Accessibility Audit" },
 ];

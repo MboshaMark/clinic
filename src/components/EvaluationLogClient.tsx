@@ -204,7 +204,7 @@ export function EvaluationLogClient({
               rows={3}
               value={details}
               onChange={(e) => setDetails(e.target.value)}
-              placeholder="Enter actual verified observation, metric, or note..."
+              placeholder="Enter actual evidence. For task records include participant code, task ID, device, outcome, errors, and observations..."
               className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm"
             />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -219,7 +219,7 @@ export function EvaluationLogClient({
                 type="text"
                 value={metricValue}
                 onChange={(e) => setMetricValue(e.target.value)}
-                placeholder="Metric / Time (optional, e.g., 2m 10s)"
+                placeholder="Metric (e.g., 2m 15s · independent success · 1 error · ease 4/5)"
                 className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm"
               />
             </div>
