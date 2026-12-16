@@ -83,7 +83,6 @@ export function RescheduleModal({
         body: JSON.stringify({
           appointmentDate: date,
           appointmentTime: time,
-          status: "confirmed",
         }),
       });
       const data = await res.json();
