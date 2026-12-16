@@ -228,19 +228,25 @@ export default function ReceptionistDashboardPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
       <Breadcrumbs items={[{ label: "Receptionist Dashboard" }]} />
 
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white border border-slate-200 rounded-3xl p-6 shadow-xs">
+      <div
+        className="flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-3xl border border-slate-700 p-6 shadow-xs bg-cover bg-center"
+        style={{
+          backgroundImage: "linear-gradient(90deg, rgba(15, 23, 42, 0.94) 0%, rgba(15, 118, 110, 0.82) 100%), url('/images/clinic-reception.webp')",
+          backgroundPosition: "center 48%",
+        }}
+      >
         <div className="flex items-start gap-3">
           <span className="h-12 w-12 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
             <ClipboardList className="h-6 w-6" />
           </span>
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-teal-700">
+            <p className="text-xs font-bold uppercase tracking-wider text-teal-100">
               Front Desk Operations · EAT
             </p>
-            <h1 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900">
+            <h1 className="font-heading text-2xl sm:text-3xl font-bold text-white">
               Receptionist Dashboard
             </h1>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-slate-100">
               Signed in as {user.fullName}. View schedules, search patients,
               update statuses, or register walk-in visits.
             </p>

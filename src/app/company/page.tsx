@@ -253,8 +253,8 @@ export default async function CompanyPage() {
             Have a project in mind?
           </h2>
           <p className="text-slate-600 max-w-xl">
-            We'd love to hear about it. Whether you need a clinic management system,
-            a customer portal, or a custom internal tool — let's build it together.
+            We&apos;d love to hear about it. Whether you need a clinic management system,
+            a customer portal, or a custom internal tool — let&apos;s build it together.
           </p>
         </div>
         <Link

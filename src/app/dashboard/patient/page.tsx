@@ -170,7 +170,13 @@ export default function PatientDashboardPage() {
       <Breadcrumbs items={[{ label: "Patient Dashboard" }]} />
 
       {/* Welcome Header */}
-      <div className="rounded-3xl bg-gradient-to-r from-sky-700 to-teal-600 text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+      <div
+        className="relative overflow-hidden rounded-3xl text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm bg-cover bg-center"
+        style={{
+          backgroundImage: "linear-gradient(90deg, rgba(12, 74, 110, 0.94) 0%, rgba(15, 118, 110, 0.82) 62%, rgba(15, 118, 110, 0.56) 100%), url('/images/hero-clinic.webp')",
+          backgroundPosition: "center 38%",
+        }}
+      >
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-sky-100">
             Patient Portal · East Africa Time (EAT)

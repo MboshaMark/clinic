@@ -199,6 +199,7 @@ async function seed() {
   // 3. Seed Doctors (4 clinicians matching generated portraits)
   const demoDoctorUserId =
     byEmail.get("doctor.demo@carepoint.example")?.id ?? null;
+
   const doctorSeeds = [
     {
       userId: demoDoctorUserId,
@@ -206,7 +207,7 @@ async function seed() {
       specialty: "General Outpatient & Primary Care",
       qualifications: "MBChB (UoN), Dip. Primary Care",
       bio: "Over 11 years supporting Nairobi families with approachable, clear outpatient consultations and preventive health guidance.",
-      avatarUrl: "/images/doctor-wanjiku.svg",
+      avatarUrl: "/images/doctor-wanjiku.webp",
       availableDays: "[1,2,3,4,5,6]",
       startTime: "08:30",
       endTime: "16:30",
@@ -219,7 +220,7 @@ async function seed() {
       specialty: "Family Medicine & Preventive Check-ups",
       qualifications: "MBChB, MMed (Family Medicine)",
       bio: "Dedicated to long-term household wellness, structured routine medical check-ups, and calm patient-centred communication.",
-      avatarUrl: "/images/doctor-kamau.svg",
+      avatarUrl: "/images/doctor-kamau.webp",
       availableDays: "[1,2,3,4,5]",
       startTime: "08:30",
       endTime: "17:00",
@@ -232,7 +233,7 @@ async function seed() {
       specialty: "Paediatric Outpatient Care",
       qualifications: "MBChB, MMed (Paediatrics)",
       bio: "Creates a warm, reassuring experience for parents and children during routine developmental checks and minor illness visits.",
-      avatarUrl: "/images/doctor-otieno.svg",
+      avatarUrl: "/images/doctor-otieno.webp",
       availableDays: "[1,2,3,4,5,6]",
       startTime: "09:00",
       endTime: "17:00",
@@ -245,7 +246,7 @@ async function seed() {
       specialty: "Diagnostics & Follow-up Care",
       qualifications: "MBChB, Cert. Clinical Diagnostics",
       bio: "Coordinates basic laboratory screenings, minor illness consultations, and timely follow-up reviews with minimal wait times.",
-      avatarUrl: "/images/doctor-njeri.svg",
+      avatarUrl: "/images/doctor-daniel.webp",
       availableDays: "[1,2,3,4,5]",
       startTime: "08:30",
       endTime: "16:30",
@@ -253,14 +254,17 @@ async function seed() {
       isAvailable: true,
     },
   ];
+
   const existingDoctorNames = new Set(
     (await db.select({ fullName: doctors.fullName }).from(doctors)).map(
       (doctor) => doctor.fullName
     )
   );
+
   for (const doctor of doctorSeeds) {
     if (!existingDoctorNames.has(doctor.fullName)) {
       await db.insert(doctors).values(doctor);
+      existingDoctorNames.add(doctor.fullName);
     }
   }
 

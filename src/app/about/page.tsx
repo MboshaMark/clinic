@@ -99,8 +99,8 @@ export default async function AboutPage() {
         <div className="lg:col-span-6">
           <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-lg">
             <img
-              src="/images/clinic-reception.svg"
-              alt="CarePoint Outpatient Clinic sunlit reception waiting area"
+              src="/images/clinic-reception.webp"
+              alt="Receptionist helping a patient arrange an appointment at a clinic"
               className="w-full h-[380px] object-cover"
             />
           </div>

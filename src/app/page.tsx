@@ -177,8 +177,8 @@ export default async function HomePage() {
             <div className="lg:col-span-6">
               <div className="relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-xl bg-slate-100">
                 <img
-                  src="/images/hero-clinic.svg"
-                  alt="East African female physician calmly consulting with a smiling adult patient inside CarePoint Outpatient Clinic"
+                  src="/images/hero-clinic.webp"
+                  alt="Doctor discussing a patient’s care during an outpatient consultation"
                   className="w-full h-[360px] sm:h-[440px] object-cover"
                 />
                 {/* Floating reassurance card */}
@@ -409,8 +409,8 @@ export default async function HomePage() {
               </p>
               <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm mt-4">
                 <img
-                  src="/images/clinic-reception.svg"
-                  alt="Clean calm outpatient clinic reception desk at CarePoint Clinic"
+                  src="/images/clinic-reception.webp"
+                  alt="Receptionist helping a patient arrange an appointment at a clinic"
                   className="w-full h-56 object-cover"
                 />
               </div>
