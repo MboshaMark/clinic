@@ -25,7 +25,7 @@ const createDoctorSchema = z.object({
   specialty: z.string().min(3).max(120),
   qualifications: z.string().min(2).max(120),
   bio: z.string().min(10).max(500),
-  avatarUrl: z.string().default("/images/doctor-wanjiku.svg"),
+  avatarUrl: z.string().default("/images/doctor-wanjiku.webp"),
   startTime: z.string().default("08:30"),
   endTime: z.string().default("17:00"),
   slotDurationMinutes: z.coerce.number().int().min(15).max(60).default(30),
