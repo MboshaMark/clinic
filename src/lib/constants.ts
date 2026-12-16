@@ -145,6 +145,92 @@ export const STATUS_LABELS: Record<string, { label: string; className: string }>
   },
 };
 
+export const PROJECT_META = {
+  groupName: "CarePoint HCI Group",
+  course: "Human-Computer Interaction — Semester Group Project",
+  term: "December 2026",
+  githubUrl: "https://github.com/MboshaMark/clinic",
+  liveUrl: "https://clinic-lyart-eight.vercel.app",
+  reportDocxUrl: "/docs/CarePoint-HCI-Project-Report.docx",
+  presentationPptxUrl: "/docs/CarePoint-HCI-Final-Presentation.pptx",
+  reportDownloadName: "CarePoint_HCI_Report.docx",
+  presentationDownloadName: "CarePoint_HCI_Presentation.pptx",
+  reportViewUrl:
+    "https://docs.google.com/document/d/e/2PACX-1vTply5DYT_Pb4BLIY0RoswGTdDizQvTPnnI8V_vtvTCXXNPKOKwk1YvNrFbd4JFWAaDiElwICOuRb-S/pub",
+  presentationViewUrl:
+    "https://docs.google.com/presentation/d/e/2PACX-1vSWOnofkhkZkifLFeeuoi8hen5MA4DQ_9_Rm-o6ufGzW77iX7fPxjo61054ujVJuASpFldydwJQHio9/pub?start=false&loop=false&delayms=3000",
+};
+
+export const DEFAULT_HCI_TEAM = [
+  {
+    slug: "member-1",
+    displayName: "Mark Mbosha",
+    roleTitle: "HCI Research Lead & UX Analyst",
+    studentIdPlaceholder: "SCT221-0252/2023",
+    emailPlaceholder: "markmbosha@gmail.com",
+    profileLinkPlaceholder: "https://github.com/MboshaMark/clinic",
+    responsibilities:
+      "Problem discovery, stakeholders, personas, journey map, and system requirements specification.",
+    bio: "Led Part 2 contextual research, user and stakeholder analysis, illustrative personas, current-state journey mapping, and the 15 prioritized requirements.",
+    avatarColor: "#0284C7",
+    initials: "MM",
+    avatarImage: "/images/IMAGES/mark-mbosha.jpeg",
+  },
+  {
+    slug: "member-2",
+    displayName: "Fuad Mohamed",
+    roleTitle: "Interaction Designer & Information Architect",
+    studentIdPlaceholder: "SCT2210-0226/2023",
+    emailPlaceholder: "fuadmohamed6554@gmail.com",
+    profileLinkPlaceholder: "https://github.com/MboshaMark/clinic",
+    responsibilities:
+      "Design alternatives, low-fidelity wireframes, task analysis, and HCI comparison matrix.",
+    bio: "Designed the three interaction alternatives in Part 3, structured the 7-step booking task flow, and authored the HCI principles comparison matrix.",
+    avatarColor: "#0D9488",
+    initials: "FM",
+    avatarImage: "/images/IMAGES/fuad-mohamed.jpeg",
+  },
+  {
+    slug: "member-3",
+    displayName: "Jonathan Njuki",
+    roleTitle: "Full-Stack Prototype Developer",
+    studentIdPlaceholder: "SCT221-0376/2023",
+    emailPlaceholder: "njuki.jonathan.254@gmail.com",
+    profileLinkPlaceholder: "https://github.com/MboshaMark/clinic",
+    responsibilities:
+      "7-step booking flow, role-based dashboards, validation, and PostgreSQL data layer.",
+    bio: "Implemented the interactive Next.js and TypeScript booking prototype, four role dashboards, double-booking prevention, and Drizzle/PostgreSQL schema.",
+    avatarColor: "#0F766E",
+    initials: "JN",
+    avatarImage: "/images/IMAGES/jonathan-njuki.jpeg",
+  },
+];
+
+export function resolveHciTeamMember<
+  T extends {
+    slug: string;
+    displayName: string;
+    roleTitle: string;
+    studentIdPlaceholder: string;
+    emailPlaceholder: string;
+    profileLinkPlaceholder: string;
+    responsibilities: string;
+    bio: string;
+    avatarColor: string;
+    initials: string;
+  },
+>(member: T): T & { avatarImage?: string } {
+  const fallback = DEFAULT_HCI_TEAM.find((d) => d.slug === member.slug);
+  const isPlaceholder =
+    member.displayName.startsWith("[Team Member") ||
+    member.studentIdPlaceholder.startsWith("[Student ID");
+  if (!isPlaceholder) {
+    // Always inject avatarImage from the fallback even when other fields are real
+    return { ...member, avatarImage: fallback?.avatarImage };
+  }
+  return fallback ? { ...member, ...fallback } : member;
+}
+
 export const HCI_DELIVERABLES = [
   {
     part: 1,

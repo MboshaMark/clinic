@@ -10,7 +10,9 @@ import {
   Presentation,
   CheckCircle2,
   Download,
+  FileText,
 } from "lucide-react";
+import { PROJECT_META } from "@/lib/constants";
 
 type Slide = {
   num: number;
@@ -39,9 +41,9 @@ export function PresentationClient({
       tag: "Introduction",
       title: "CarePoint Outpatient Clinic — Appointment Booking System",
       bullets: [
-        "Academic HCI Group Project prototype tailored for a small private outpatient clinic in Nairobi, Kenya.",
-        "Localized to Kenyan Shillings (KES) and East Africa Time (EAT, UTC+3).",
-        "Delivers both an interactive full-stack booking platform and complete 6-part HCI documentation.",
+        `HCI Semester Group Project (${PROJECT_META.term}) · Group: Mark Mbosha (SCT221-0252/2023), Fuad Mohamed (SCT2210-0226/2023), Jonathan Njuki (SCT221-0376/2023).`,
+        "Academic HCI prototype tailored for a small private outpatient clinic in Nairobi, Kenya, localized to KES and EAT (UTC+3).",
+        `Live deployment: clinic-lyart-eight.vercel.app · Source: github.com/MboshaMark/clinic.`,
       ],
       highlight: `Live Prototype Database: ${counts.services} Services · ${counts.doctors} Doctors · ${counts.appointments} Fictional Demo Appointments`,
     },
@@ -134,13 +136,13 @@ export function PresentationClient({
     },
     {
       num: 10,
-      tag: "Evaluation Results (Editable)",
-      title: "Actual Evaluation Findings Status — Part 5",
+      tag: "Evaluation Status",
+      title: "Evaluation Status — Part 5 Logbook",
       bullets: [
-        `Current database logbook entries recorded: ${counts.evaluationEntries} (editable in Part 5).`,
-        "Integrity note: Zero fake participant data or fabricated evaluation metrics are pre-populated.",
-        "[Placeholder: Insert summary of actual participant completion rates and SUS/ease ratings here.]",
-        "[Placeholder: Insert top usability/accessibility issues fixed during iteration.]",
+        `Testing has not yet been recorded: the Part 5 logbook currently has ${counts.evaluationEntries} entries.`,
+        "No participant data or evaluation results have been invented.",
+        "Next: run the planned sessions with consenting participants and log completion rates, booking times, and ease ratings.",
+        "Then: fix severity 3–4 usability or accessibility issues first and record each verified change in Part 5.",
       ],
       highlight: "Update live findings anytime in Deliverable 5 (/hci/part-5).",
     },
@@ -222,6 +224,22 @@ export function PresentationClient({
               </>
             )}
           </button>
+          <a
+            href={PROJECT_META.presentationPptxUrl}
+            download={PROJECT_META.presentationDownloadName}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50 hover:bg-teal-100 px-4 py-2 text-xs font-semibold text-teal-800"
+          >
+            <Download className="h-4 w-4" />
+            Download Slides (.pptx)
+          </a>
+          <a
+            href={PROJECT_META.reportDocxUrl}
+            download={PROJECT_META.reportDownloadName}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 px-4 py-2 text-xs font-semibold text-slate-800"
+          >
+            <FileText className="h-4 w-4" />
+            Download Report (.docx)
+          </a>
           <button
             type="button"
             onClick={downloadSummary}

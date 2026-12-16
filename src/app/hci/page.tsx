@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HciSubnav } from "@/components/HciSubnav";
-import { HCI_DELIVERABLES } from "@/lib/constants";
+import { HCI_DELIVERABLES, PROJECT_META } from "@/lib/constants";
 import {
   ArrowRight,
   BookOpen,
@@ -13,6 +13,7 @@ import {
   Presentation,
   Search,
   Users,
+  ExternalLink,
 } from "lucide-react";
 
 const ICONS = [Users, Search, Layers, ClipboardCheck, FileText, Presentation];
@@ -53,6 +54,31 @@ export default function HciOverviewPage() {
             <Presentation className="h-4 w-4" />
             Open Final Presentation Deck
           </Link>
+          <a
+            href={PROJECT_META.reportDocxUrl}
+            download={PROJECT_META.reportDownloadName}
+            className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white px-5 py-2.5 text-sm font-semibold transition-colors"
+          >
+            <FileText className="h-4 w-4" />
+            Download Report (.docx)
+          </a>
+          <a
+            href={PROJECT_META.presentationPptxUrl}
+            download={PROJECT_META.presentationDownloadName}
+            className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white px-5 py-2.5 text-sm font-semibold transition-colors"
+          >
+            <Presentation className="h-4 w-4" />
+            Download Slides (.pptx)
+          </a>
+          <a
+            href={PROJECT_META.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white px-5 py-2.5 text-sm font-semibold transition-colors"
+          >
+            <ExternalLink className="h-4 w-4" />
+            GitHub Repo
+          </a>
         </div>
       </section>
 
@@ -99,11 +125,14 @@ export default function HciOverviewPage() {
             Academic Integrity &amp; Data Ethics Note
           </p>
           <p className="leading-relaxed text-sky-900">
-            Team member profiles in Part 1 intentionally use editable
-            placeholders rather than fabricated identities. Similarly, Part 5
-            distinguishes clearly between the <em>proposed evaluation plan</em>{" "}
-            (Part 4) and <em>actual findings</em> (Part 5 editable logbook) — no
-            fake participant testing results are pre-filled.
+            Team member profiles in Part 1 and the{" "}
+            <Link href="/team" className="font-semibold underline">
+              Team page
+            </Link>{" "}
+            document the CarePoint HCI Group developers and their roles.
+            Similarly, Part 4 separates the <em>proposed evaluation plan</em>{" "}
+            from Part 5&rsquo;s <em>actual evaluation logbook</em> — no
+            fabricated participant testing results are pre-filled.
           </p>
         </div>
       </section>

@@ -3,15 +3,17 @@ import { db } from "@/db";
 import { hciTeamMembers } from "@/db/schema";
 import { asc, eq } from "drizzle-orm";
 import { z } from "zod";
+import { resolveHciTeamMember } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const members = await db
+    const rawMembers = await db
       .select()
       .from(hciTeamMembers)
       .orderBy(asc(hciTeamMembers.id));
+    const members = rawMembers.map(resolveHciTeamMember);
     return NextResponse.json({ members });
   } catch (err) {
     console.error("GET /api/hci/team error", err);

@@ -520,46 +520,46 @@ async function seed() {
     });
   }
 
-  // 6. Seed HCI Group Member Placeholders (STRICTLY NO invented real names/emails!)
+  // 6. Seed HCI Group Members
   const memberSeeds = [
     {
       slug: "member-1",
-      displayName: "[Team Member 1 — Full Name]",
+      displayName: "Mark Mbosha",
       roleTitle: "HCI Research Lead & UX Analyst",
-      studentIdPlaceholder: "[Student ID: XXX-XXX-001]",
-      emailPlaceholder: "[member1.email@university.edu.ke]",
-      profileLinkPlaceholder: "[https://portfolio-link-placeholder-1.example]",
+      studentIdPlaceholder: "SCT221-0252/2023",
+      emailPlaceholder: "markmbosha@gmail.com",
+      profileLinkPlaceholder: "https://github.com/MboshaMark/clinic",
       responsibilities:
-        "Led Part 2 problem domain discovery, stakeholder identification, user personas, current-state journey mapping, and requirements specification.",
-      bio: "Editable academic profile placeholder. Replace with team member biography, course unit details, and contribution summary before submission.",
+        "Problem discovery, stakeholders, personas, journey map, and system requirements specification.",
+      bio: "Led Part 2 contextual research, user and stakeholder analysis, illustrative personas, current-state journey mapping, and the 15 prioritized requirements.",
       avatarColor: "#0284C7",
-      initials: "M1",
+      initials: "MM",
     },
     {
       slug: "member-2",
-      displayName: "[Team Member 2 — Full Name]",
+      displayName: "Fuad Mohamed",
       roleTitle: "Interaction Designer & Information Architect",
-      studentIdPlaceholder: "[Student ID: XXX-XXX-002]",
-      emailPlaceholder: "[member2.email@university.edu.ke]",
-      profileLinkPlaceholder: "[https://portfolio-link-placeholder-2.example]",
+      studentIdPlaceholder: "SCT2210-0226/2023",
+      emailPlaceholder: "fuadmohamed6554@gmail.com",
+      profileLinkPlaceholder: "https://github.com/MboshaMark/clinic",
       responsibilities:
-        "Designed the three design alternatives in Part 3, low-fidelity wireframe representations, task analysis, and HCI comparison matrix.",
-      bio: "Editable academic profile placeholder. Update this profile with the member's actual name, student registration number, and design notes.",
+        "Design alternatives, low-fidelity wireframes, task analysis, and HCI comparison matrix.",
+      bio: "Designed the three interaction alternatives in Part 3, structured the 7-step booking task flow, and authored the HCI principles comparison matrix.",
       avatarColor: "#0D9488",
-      initials: "M2",
+      initials: "FM",
     },
     {
       slug: "member-3",
-      displayName: "[Team Member 3 — Full Name]",
+      displayName: "Jonathan Njuki",
       roleTitle: "Full-Stack Prototype Developer",
-      studentIdPlaceholder: "[Student ID: XXX-XXX-003]",
-      emailPlaceholder: "[member3.email@university.edu.ke]",
-      profileLinkPlaceholder: "[https://portfolio-link-placeholder-3.example]",
+      studentIdPlaceholder: "SCT221-0376/2023",
+      emailPlaceholder: "njuki.jonathan.254@gmail.com",
+      profileLinkPlaceholder: "https://github.com/MboshaMark/clinic",
       responsibilities:
-        "Implemented the interactive 7-step booking prototype, role-based dashboards, error prevention validation, and PostgreSQL data layer.",
-      bio: "Editable academic profile placeholder. Replace with developer contribution details, technology stack notes, and repository links.",
+        "7-step booking flow, role-based dashboards, validation, and PostgreSQL data layer.",
+      bio: "Implemented the interactive Next.js and TypeScript booking prototype, four role dashboards, double-booking prevention, and Drizzle/PostgreSQL schema.",
       avatarColor: "#0F766E",
-      initials: "M3",
+      initials: "JN",
     },
   ];
 
@@ -567,7 +567,21 @@ async function seed() {
     await db
       .insert(hciTeamMembers)
       .values(m)
-      .onConflictDoNothing({ target: hciTeamMembers.slug });
+      .onConflictDoUpdate({
+        target: hciTeamMembers.slug,
+        set: {
+          displayName: m.displayName,
+          roleTitle: m.roleTitle,
+          studentIdPlaceholder: m.studentIdPlaceholder,
+          emailPlaceholder: m.emailPlaceholder,
+          profileLinkPlaceholder: m.profileLinkPlaceholder,
+          responsibilities: m.responsibilities,
+          bio: m.bio,
+          avatarColor: m.avatarColor,
+          initials: m.initials,
+          updatedAt: new Date(),
+        },
+      });
   }
 
   console.log("Seed completed successfully!");
