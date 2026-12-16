@@ -50,6 +50,10 @@ An academic Human-Computer Interaction (HCI) project featuring an appointment-bo
    npm run db:seed
    ```
 
+   Re-run `npm run db:seed` to restore missing demo appointments and doctor links; existing appointments are preserved.
+
+   Run `npm run db:seed:accounts` to create or repair only the four advertised demo accounts without inserting the rest of the demo dataset.
+
 4. **Start the development server:**
 
    ```bash
@@ -82,6 +86,7 @@ The seed script creates test accounts for each user role. All demo accounts shar
 | `npm run typecheck` | Runs the TypeScript compiler without emitting files. |
 | `npm run db:push` | Applies the Drizzle schema to the configured PostgreSQL database. |
 | `npm run db:seed` | Inserts fictional demo users, services, doctors, appointments, and HCI placeholders. |
+| `npm run db:seed:accounts` | Creates or repairs only the four advertised demo accounts. |
 
 ## Project Layout
 
